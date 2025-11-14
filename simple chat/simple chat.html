@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Chat Platform</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #messages { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: scroll; margin-bottom: 10px; }
+        #input { width: 80%; padding: 10px; }
+        #send { padding: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Simple Chat Platform</h2>
+    <div id="messages"></div>
+    <input type="text" id="input" placeholder="Type a message" autocomplete="off" />
+    <button id="send">Send</button>
+
+    <!-- Include Socket.IO -->
+    <script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+    <script>
+        var socket = io();  // Connect to the server
+
+        // Handling the message send
+        document.getElementById('send').onclick = function() {
+            var message = document.getElementById('input').value;
+            if (message) {
+                socket.send(message);  // Send the message to the server
+                document.getElementById('input').value = '';  // Clear the input box
+            }
+        };
+
+        // Receiving messages from the server
+        socket.on('message', function(msg) {
+            var messagesDiv = document.getElementById('messages');
+            messagesDiv.innerHTML += '<div>' + msg 
